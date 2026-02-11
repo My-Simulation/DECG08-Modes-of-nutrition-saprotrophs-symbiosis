@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ceeeaf9bccdd4645a254b8bece8a001, type: 3}
+  m_Name: Heat-Main
+  m_EditorClassIdentifier: 
+  simulationName: Main
+  simulationIntroduction: <b>Heat Transfer Methods:</b><br><br> <b>Conduction:</b>
+    Heat transfer through direct contact between objects or substances.<br><br> <b>Convection:</b>
+    Heat transfer through the movement of fluids (liquids or gases).<br><br> <b>Radiation:</b>
+    Heat transfer through electromagnetic waves, without the need for a medium.

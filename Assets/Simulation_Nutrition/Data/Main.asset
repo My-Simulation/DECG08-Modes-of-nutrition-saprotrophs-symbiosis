@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ceeeaf9bccdd4645a254b8bece8a001, type: 3}
+  m_Name: Main
+  m_EditorClassIdentifier: 
+  simulationName: Modes of Nutrition in Plants
+  simulationIntroduction: "Nutrition is the process of getting food. Plants get their
+    food mainly through two modes of nutrition: autotrophic and heterotrophic nutrition.
+    Autotrophic Nutrition: This type of nutrition is found in most green plants,
+    including green algae. In this mode, plants make their food through a process
+    called photosynthesis. During photosynthesis, plants use carbon dioxide, water,
+    sunlight, and chlorophyll to prepare food and release oxygen. Plants that can
+    do this are called autotrophic plants. Heterotrophic Nutrition: In this mode,
+    plants cannot make their own food because they do not have chlorophyll, so they
+    can\u2019t perform photosynthesis. These plants depend on other plants to get
+    their food. Plants that rely on others for food are known as heterotrophic plants.
+    Some plants can make their own food through photosynthesis, but they also eat
+    insects to get the nitrogen they need. These plants are called insectivorous
+    plants.  Replenishment of Nutrients in Soil Plants absorb minerals and nutrients
+    from the soil for their growth and development. Over time, the soil loses nutrients,
+    which need to be replaced. Nitrogen is an important nutrient because it helps
+    make proteins and genetic material in plants. Nutrients like nitrogen can be
+    replenished using fertilisers (chemicals added to the soil). Nitrogen can also
+    be replenished naturally through a process called biological nitrogen fixation.
+    Rhizobium bacteria in the root nodules of leguminous plants help with nitrogen
+    fixation. These bacteria convert nitrogen from the air into forms that plants
+    can easily use. The relationship between Rhizobium bacteria and leguminous plants
+    is called symbiosis.  "
+  ArrowLocations: []
+  timeForLastAnimation: 0

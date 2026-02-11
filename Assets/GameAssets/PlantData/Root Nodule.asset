@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fb68ee54f054404292d7988303614f1, type: 3}
+  m_Name: Root Nodule
+  m_EditorClassIdentifier: 
+  plantName: Root Nodule
+  labelIntroduction: A root nodule is a small, round swelling found on the roots
+    of leguminous plants like the pea plant. It contains Rhizobium bacteria that
+    help in fixing nitrogen from the air.
+  quesIntroduction: 
+  headerPopup: 
+  question: 
+  options: []
+  correctOptionIndex: 0
+  isAnimation: 0
+  labelTextSize: 190
+  quesTextSize: 0
+  messageText: 
+  messageTextSize: 0

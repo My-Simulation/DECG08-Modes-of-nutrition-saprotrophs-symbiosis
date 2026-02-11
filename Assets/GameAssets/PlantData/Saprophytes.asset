@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fb68ee54f054404292d7988303614f1, type: 3}
+  m_Name: Saprophytes
+  m_EditorClassIdentifier: 
+  plantName: Saprophytic plant
+  labelIntroduction: Saprophytes make their food by breaking down dead and decaying
+    plants and animals. They release special chemicals called enzymes to break the
+    matter into simple substances, which they then absorb as nutrients.Such organisms
+    with saprotrophic modes of nutrition are called saprotrophs.
+  quesIntroduction: Saprophytes make their food by breaking down dead and decaying
+    organic matter. They release digestive enzymes onto the dead material, which
+    break it down into simpler substances. The saprophytes then absorb these nutrients
+    to get their food. This process is called saprotrophic nutrition. Examples of
+    saprophytes include fungi, such as mushrooms, and some types of bacteria.
+  headerPopup: 'Click on Saprophytes to learn in detail. Zoom in Saprophytes. '
+  question: Saprotrophs feed on dead and decaying matter. What role do they play
+    in nature?
+  options:
+  - They produce their own food using sunlight.
+  - They decompose organic matter, returning nutrients to the soil.
+  - They live inside other plants and take their food.
+  - They trap insects to get nutrients.
+  correctOptionIndex: 1
+  isAnimation: 0
+  labelTextSize: 295
+  quesTextSize: 75
+  messageText: Saprophytes make their food by breaking down dead and decaying plants
+    and animals. They release special chemicals called enzymes to break the matter
+    into simple substances, which they then absorb as nutrients.Such organisms with
+    saprotrophic modes of nutrition are called saprotrophs.
+  messageTextSize: 300

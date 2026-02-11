@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fb68ee54f054404292d7988303614f1, type: 3}
+  m_Name: Autotrophic Plant
+  m_EditorClassIdentifier: 
+  plantName: Autotrophic Plant
+  labelIntroduction: Green algae are autotrophic plants because they have chlorophyll,
+    which helps them make their own food through photosynthesis.
+  quesIntroduction: 'Green algae are autotrophic plants that make their own food
+    through photosynthesis. They use carbon dioxide, water, sunlight, and chlorophyll
+    to produce food and oxygen. The oxygen released during photosynthesis dissolves
+    in water, providing oxygen for aquatic animals. '
+  headerPopup: Click on the algae to learn how autotrophic plants get their nutrition.
+  question: Algae can produce their own food using sunlight, carbon dioxide, and
+    water. What type of nutrition does this process represent?
+  options:
+  - Parasitic nutrition
+  - Autotrophic nutrition
+  - Saprotrophic nutrition
+  - Insectivorous nutrition
+  correctOptionIndex: 1
+  isAnimation: 1
+  labelTextSize: 150
+  quesTextSize: 150
+  messageText: Green algae are autotrophic plants that make their own food through
+    photosynthesis. They use carbon dioxide, water, sunlight, and chlorophyll to
+    produce food and oxygen. The oxygen released during photosynthesis dissolves
+    in water, providing oxygen for aquatic animals.
+  messageTextSize: 300

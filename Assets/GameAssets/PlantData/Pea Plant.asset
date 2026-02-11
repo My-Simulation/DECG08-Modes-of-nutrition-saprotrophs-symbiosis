@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fb68ee54f054404292d7988303614f1, type: 3}
+  m_Name: Pea Plant
+  m_EditorClassIdentifier: 
+  plantName: Symbiotic plant
+  labelIntroduction: Organisms that live together and share both shelter and nutrients
+    show symbiotic mode of nutrition. A pea plant is a type of legume that has long
+    green pods filled with edible green seeds.
+  quesIntroduction: 
+  headerPopup: Click on the root nodules to view the Rhizobium bacteria inside
+  question: 
+  options: []
+  correctOptionIndex: 0
+  isAnimation: 0
+  labelTextSize: 170
+  quesTextSize: 0
+  messageText: 
+  messageTextSize: 0

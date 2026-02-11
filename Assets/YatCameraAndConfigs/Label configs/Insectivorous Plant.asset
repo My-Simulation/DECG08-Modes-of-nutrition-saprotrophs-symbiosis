@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7f8c8b9d71efab4c8f2200ef1f84de5, type: 3}
+  m_Name: Insectivorous Plant
+  m_EditorClassIdentifier: 
+  zoomValue: 5.5
+  horizontalValue: -100
+  verticalValue: 0
+  desiredPanValue: {x: 0, y: -0.6, z: -1.34}
+  zoomDampening: 2
+  rotationDampening: 1
+  panDampening: 2
+  zoomRate: 5
+  minZoom: 5.3
+  maxZoom: 6
+  isUseHorizontalLimit: 1
+  minHorizontalValue: -105
+  maxHorizontalValue: -80
+  useVLimit: 1
+  minVerticalValue: -5
+  maxVerticalValue: 5

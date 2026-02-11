@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fb68ee54f054404292d7988303614f1, type: 3}
+  m_Name: Root
+  m_EditorClassIdentifier: 
+  plantName: Root
+  labelIntroduction: The root is the part of a plant that grows downward. It holds
+    the plant firmly in place, absorbs water and minerals from the soil, and stores
+    food.
+  quesIntroduction: 
+  headerPopup: Click on the Rhizobium bacteria to see how it converts nitrogen into
+    compounds like ammonia.
+  question: 'In a symbiotic relationship, how are both plants benefitted? '
+  options:
+  - One plant grows while the other withers.
+  - One plant provides nutrients, other helps in water absorption.
+  - Both plants compete for sunlight.
+  - One plant protects itself by harming the other.
+  correctOptionIndex: 1
+  isAnimation: 0
+  labelTextSize: 150
+  quesTextSize: 75
+  messageText: 
+  messageTextSize: 0

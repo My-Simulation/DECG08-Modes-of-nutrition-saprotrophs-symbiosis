@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fb68ee54f054404292d7988303614f1, type: 3}
+  m_Name: Parasitic Plant
+  m_EditorClassIdentifier: 
+  plantName: Parasitic Plant
+  labelIntroduction: Parasitic plants do not have chlorophyll and rely on host plants
+    to get their food. Cuscuta, also known as Amarbel, is a type of parasitic plant
+    that wraps around the stem and leaves of a host plant to take nutrients from
+    it.
+  quesIntroduction: "The Cuscuta plant doesn\u2019t have roots, leaves, or chlorophyll.
+    <br>It has a thin, flexible stem that wraps around the stem and leaves of a host
+    plant.<br>Its yellowish stem grows root-like parts that enter the host plant\u2019s
+    tissue to take nutrients."
+  headerPopup: Click on the tree to learn how the parasitic plant gets its nutrition
+  question: In a parasitic relationship between two plants, how is the parasite benefitted?
+  options:
+  - It produces its own food through photosynthesis.
+  - It receives water and nutrients from the host plant.
+  - It helps the host plant grow faster.
+  - It provides shelter for other organisms.
+  correctOptionIndex: 1
+  isAnimation: 0
+  labelTextSize: 220
+  quesTextSize: 75
+  messageText: "The Cuscuta plant doesn\u2019t have roots, leaves, or chlorophyll.
+    <br>It has a thin, flexible stem that wraps around the stem and leaves of a host
+    plant.<br>Its yellowish stem grows root-like parts that enter the host plant\u2019s
+    tissue to take nutrients."
+  messageTextSize: 300
