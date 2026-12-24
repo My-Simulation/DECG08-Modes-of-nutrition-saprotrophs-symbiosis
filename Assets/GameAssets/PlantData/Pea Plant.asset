@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fb68ee54f054404292d7988303614f1, type: 3}
   m_Name: Pea Plant
   m_EditorClassIdentifier: 
-  plantName: Symbiotic plant
+  plantName: Pea Plant
   labelIntroduction: Organisms that live together and share both shelter and nutrients
     show symbiotic mode of nutrition. A pea plant is a type of legume that has long
     green pods filled with edible green seeds.

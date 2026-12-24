@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.PlayerLoop;
 using UnityEngine.UI;
 using static QuizManager;
@@ -46,7 +47,8 @@ public class MenuController : MonoBehaviour
 
     public void CallAudioAfter1Sec()
     {
-        AudioManager.Instance.PlaySound(AudioManager.SoundType.Welcome);
+       // AudioManager.Instance.PlaySound(AudioManager.SoundType.Welcome);
+        AudioManager3.instance.Play(0);
     }
     public TMP_Text[] labelText;
 
@@ -143,6 +145,8 @@ public class MenuController : MonoBehaviour
             _labelButton.GetComponentInChildren<TMP_Text>().color = GreyishTextColor;
             //SetLabels(false);
         }
+        ResetAllButtonsVisual();
+        UpdateButtonFonts(_labelButton);
     }
     void SetLabels(bool isOn)
     {
@@ -241,21 +245,36 @@ public class MenuController : MonoBehaviour
     private IEnumerator PlayAudioSequence()
     {
         // Play Intro audio
-        AudioManager.Instance.PlaySound(AudioManager.SoundType.Intro);
+     //   AudioManager.Instance.PlaySound(AudioManager.SoundType.Intro);
+        AudioManager3.instance.Play(1);
 
         // Wait until the Intro audio finishes
-        while (AudioManager.Instance.audioSource.isPlaying)
+        AudioManager3.Sound sound = AudioManager3.instance.sounds[1];
+        if (sound == null || sound.source == null)
+        {
+            Debug.LogWarning("Audio at index 2 not found or has no AudioSource!");
+            yield break;
+        }
+        while (sound.source.isPlaying)
         {
             yield return null; // Wait for the next frame
         }
 
         // After Intro audio finishes, play Intro1 audio
-        AudioManager.Instance.PlaySound(AudioManager.SoundType.intro1);
-        while (AudioManager.Instance.audioSource.isPlaying)
+        //  AudioManager.Instance.PlaySound(AudioManager.SoundType.intro1);
+        AudioManager3.instance.Play(14);
+        AudioManager3.Sound sound1 = AudioManager3.instance.sounds[14];
+        if (sound1 == null || sound1.source == null)
+        {
+            Debug.LogWarning("Audio at index 2 not found or has no AudioSource!");
+            yield break;
+        }
+        while (sound1.source.isPlaying)
         {
             yield return null; // Wait for the next frame
         }
-        AudioManager.Instance.PlaySound(AudioManager.SoundType.intro2);
+        //  AudioManager.Instance.PlaySound(AudioManager.SoundType.intro2);
+        AudioManager3.instance.Play(15);
 
     }
 
@@ -264,7 +283,8 @@ public class MenuController : MonoBehaviour
         if (_introductionIndex >= 1)
         {
               _introductionPanel.SetActive(false);
-                AudioManager.Instance.StopCurrentAudio();
+            //    AudioManager.Instance.StopCurrentAudio();
+            AudioManager3.instance.StopAudioToBePlayedFromLanguageChange();
 
               _introductionIndex = 0;
         }
@@ -273,6 +293,8 @@ public class MenuController : MonoBehaviour
         SetIntroductionText();
         ResetMenuOptionSPrite();
         StopCoroutine(cr);
+        ResetAllButtonsVisual();
+       
 
     }
 
@@ -287,7 +309,8 @@ public class MenuController : MonoBehaviour
     public void OnClick_QuizButton()
     {
         ClosePanels();
-        AudioManager.Instance.PlaySound(AudioManager.SoundType.Quiz);
+     //   AudioManager.Instance.PlaySound(AudioManager.SoundType.Quiz);
+        AudioManager3.instance.Play(4);
         ResetMenuOptionSPrite();
         SelectMenuOption(3);
         ChangeVisibilityOfLabels(false);
@@ -298,6 +321,8 @@ public class MenuController : MonoBehaviour
 
         //Everything is all set now start the quiz
         GameManager.instance.QuizPanel.GetComponent<QuizManager>().Initialize(questions,null);
+        ResetAllButtonsVisual();
+        UpdateButtonFonts(_quizButton);
     }
     #endregion
 
@@ -315,7 +340,8 @@ public class MenuController : MonoBehaviour
     public void OnClickLabelActivity()
     {
         ClosePanels();
-        AudioManager.Instance.PlaySound(AudioManager.SoundType.Label);
+      //  AudioManager.Instance.PlaySound(AudioManager.SoundType.Label);
+        AudioManager3.instance.Play(2);
         ResetMenuOptionSPrite();
         SelectMenuOption(1);
         ChangeVisibilityOfLabels(true);
@@ -329,6 +355,8 @@ public class MenuController : MonoBehaviour
                 LabelController.OnCLickLabelButton(btn.name);
             }));
         }
+        ResetAllButtonsVisual();
+        UpdateButtonFonts(_labelButton);
     }
 
 
@@ -344,7 +372,8 @@ public class MenuController : MonoBehaviour
     public void OnClick_PlantActivity()
     {
         ClosePanels();
-        AudioManager.Instance.PlaySound(AudioManager.SoundType.Activity);
+       // AudioManager.Instance.PlaySound(AudioManager.SoundType.Activity);
+        AudioManager3.instance.Play(3);
         ResetMenuOptionSPrite();
         SelectMenuOption(2);
         gameState = GameState.Activity;
@@ -352,6 +381,8 @@ public class MenuController : MonoBehaviour
         ChangeVisibilityOfLabels(false);
         //CameraController.enabled = false;
         PlantActivityPanel.gameObject.SetActive(true);
+        ResetAllButtonsVisual();
+        UpdateButtonFonts(_practiceButton);
     }
 
     #endregion
@@ -386,15 +417,15 @@ public class MenuController : MonoBehaviour
             obj.GetComponent<Image>().sprite = ButtonSprites[0];
 
             obj.transform.GetComponentInChildren<TMP_Text>().fontStyle = FontStyles.Normal;
-            obj.transform.GetComponentInChildren<GetTranslation>().fontStyle = FontStyles.Normal;
+          //  obj.transform.GetComponentInChildren<GetTranslation>().fontStyle = FontStyles.Normal;
         }
     }
 
     public void SelectMenuOption(int i)
     {
         _menuPanel.transform.GetChild(i).GetComponent<Image>().sprite = ButtonSprites[1];
-        _menuPanel.transform.GetChild(i).transform.GetComponentInChildren<TMP_Text>().fontStyle = FontStyles.Bold;
-        _menuPanel.transform.GetChild(i).transform.GetComponentInChildren<GetTranslation>().fontStyle = FontStyles.Bold;
+      //  _menuPanel.transform.GetChild(i).transform.GetComponentInChildren<TMP_Text>().fontStyle = FontStyles.Bold;
+      //  _menuPanel.transform.GetChild(i).transform.GetComponentInChildren<GetTranslation>().fontStyle = FontStyles.Bold;
     }
 
 
@@ -418,6 +449,140 @@ public class MenuController : MonoBehaviour
         Ykt_CameraMovement.Instance.ResetToDefault();
     }
 
+    [Header("English Fonts")]
+    public TMP_FontAsset EnglishRegular;
+    public TMP_FontAsset EnglishBold;
+
+    [Header("Hindi/Marathi Fonts")]
+    public TMP_FontAsset DevanagariRegular;
+    public TMP_FontAsset DevanagariBold;
+
+    [Header("Gujarati Fonts")]
+    public TMP_FontAsset GujaratiRegular;
+    public TMP_FontAsset GujaratiBold;
+
+    [Header("Telugu Fonts")]
+    public TMP_FontAsset TeluguRegular;
+    public TMP_FontAsset TeluguBold;
+
+    void GetFontsByLanguage(out TMP_FontAsset normalFont, out TMP_FontAsset boldFont)
+    {
+        string lang = LocalizationManager.instance.ActiveLanguage;
+
+        switch (lang)
+        {
+            case "English":
+                normalFont = EnglishRegular;
+                boldFont = EnglishBold;
+                break;
+
+            case "Hindi":
+            case "Marathi":
+                normalFont = DevanagariRegular;
+                boldFont = DevanagariBold;
+                break;
+
+            case "Gujarati":
+                normalFont = GujaratiRegular;
+                boldFont = GujaratiBold;
+                break;
+
+            case "Telugu":
+                normalFont = TeluguRegular;
+                boldFont = TeluguBold;
+                break;
+
+            default:
+                normalFont = EnglishRegular;
+                boldFont = EnglishBold;
+                break;
+        }
+    }
+
+
+    public UnityEvent<bool> OnClickLabel;
+    public Button _quizButton;
+     public Button _practiceButton;
+
+    private Button currentSelectedButton;
+    void UpdateButtonFonts(Button clickedButton)
+    {
+        GetFontsByLanguage(out TMP_FontAsset normalFont, out TMP_FontAsset boldFont);
+
+        // Introduction always normal
+        _introductionButton.transform.GetChild(0)
+            .GetComponent<TMP_Text>().font = normalFont;
+
+        if (clickedButton == _introductionButton)
+        {
+            currentSelectedButton = null;
+            ResetAllButtonsVisual();
+            return;
+        }
+
+        currentSelectedButton = clickedButton;
+
+        Button[] selectableButtons =
+        {
+        _quizButton,
+        _labelButton,
+        _practiceButton,
+       // _activityButton,
+        //_dragAndDrop,
+        //_observation,
+     //   _summaryButton
+     _introductionButton,
+    };
+
+        // All normal first
+        foreach (Button btn in selectableButtons)
+        {
+            btn.image.sprite = ButtonSprites[0];
+            btn.transform.GetChild(0)
+                .GetComponent<TMP_Text>().font = normalFont;
+        }
+
+        // Selected Bold
+        if (currentSelectedButton != null)
+        {
+            currentSelectedButton.image.sprite = ButtonSprites[1];
+            currentSelectedButton.transform.GetChild(0)
+                .GetComponent<TMP_Text>().font = boldFont;
+        }
+    }
+
+
+    void ResetAllButtonsVisual()
+    {
+        GetFontsByLanguage(out TMP_FontAsset normalFont, out _);
+
+        Button[] allButtons =
+        {
+        _quizButton,
+        _labelButton,
+        _practiceButton,
+       // _activityButton,
+      //  _dragAndDrop,
+       // _observation,
+     //   _summaryButton
+     _introductionButton,
+    };
+
+        foreach (Button btn in allButtons)
+        {
+            btn.image.sprite = ButtonSprites[0];
+            btn.transform.GetChild(0)
+                .GetComponent<TMP_Text>().font = normalFont;
+        }
+    }
+
+
+
+    public void OnLanguageChanged()
+    {
+        UpdateButtonFonts(currentSelectedButton);
+    }
+
 
     #region AudioButton Handling
     public Sprite[] AudioSprites;
@@ -428,25 +593,24 @@ public class MenuController : MonoBehaviour
 
     public void OnClick_AudioButton()
     {
-        if(isMute)
+        if (isMute)
         {
             _audioButton.GetComponent<Image>().sprite = AudioSprites[0];
-            AudioManager.Instance.Unmute();
-            _audioButton.GetComponent<Hover>().enabled = true;
+            AudioManager3.instance.Unmute();
             _audioSlider.interactable = true;
             isMute = false;
+            AudioManager3.instance.Play(AudioManager3.instance.audioIndex);
+            // _audioButton.GetComponent<Hover>().enabled = true;
         }
         else
         {
             _audioButton.GetComponent<Image>().sprite = AudioSprites[1];
             _audioSlider.interactable = false;
-            AudioManager.Instance.Mute();
-            _audioButton.GetComponent<Hover>().enabled = false;
-            // audioController.SetActive(false);
+            AudioManager3.instance.Mute();
             isMute = true;
+            _audioButton.GetComponent<Hover>().enabled = false;
         }
     }
-
     #endregion
 
 }

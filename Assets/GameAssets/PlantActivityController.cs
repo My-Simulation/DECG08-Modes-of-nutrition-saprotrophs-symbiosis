@@ -143,7 +143,8 @@ public class PlantActivityController : MonoBehaviour
             Sun.gameObject.SetActive(false);
             Rays.gameObject.SetActive(false);
 
-            AudioManager.Instance.StopCurrentAudio();
+           // AudioManager.Instance.StopCurrentAudio();
+            AudioManager3.instance.StopAudioToBePlayedFromLanguageChange();
             BubbleParticleController.DestroyAllBubbles();
 
             if (plant == currentPlant && plant.data.plantName != "Root" && plant.data.plantName != "Rhizobium Bacteria")
@@ -209,7 +210,7 @@ public class PlantActivityController : MonoBehaviour
                     ShowAnimationActivity(currentPlantIndex);
                 }
 
-                if (currentPlant.data.plantName == "Symbiotic plant")
+                if (currentPlant.data.plantName == "Pea Plant")
                 {
                     arrows[4].gameObject.SetActive(true);
                     Debug.LogError("current " + currentPlant.data.plantName );
@@ -510,7 +511,8 @@ public class PlantActivityController : MonoBehaviour
         FeedbackTxt.gameObject.SetActive(true);
         if (selectedOption == currentPlant.data.correctOptionIndex)
         {
-            AudioManager.Instance.PlaySound(AudioManager.SoundType.Correct);
+           // AudioManager.Instance.PlaySound(AudioManager.SoundType.Correct);
+            AudioManager3.instance.Play(5);
             optionButtons[selectedOption].GetComponent<Image>().color =labelGreenColor; // Reset color
             optionButtons[selectedOption].transform.GetChild(1).gameObject.SetActive(true); // Reset
                                                                                             // color
@@ -521,7 +523,8 @@ public class PlantActivityController : MonoBehaviour
         else
         {
             optionButtons[selectedOption].GetComponent<Image>().color = labelRedColor; // Reset color
-            AudioManager.Instance.PlaySound(AudioManager.SoundType.Incorrect);
+          //  AudioManager.Instance.PlaySound(AudioManager.SoundType.Incorrect);
+            AudioManager3.instance.Play(6);
             optionButtons[selectedOption].transform.GetChild(2).gameObject.SetActive(true);
             optionButtons[currentPlant.data.correctOptionIndex].GetComponent<Image>().color = labelGreenColor; // Reset color
             FeedbackTxt.text = "Incorrect!";

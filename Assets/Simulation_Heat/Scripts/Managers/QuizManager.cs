@@ -67,7 +67,7 @@ public class QuizManager : MonoBehaviour
         total = 0;
         correct = 0;
         //ChangeRect(questionText.GetComponent<RectTransform>(), 0);
-        ChangeRect(feedbackText.GetComponent<RectTransform>(), 0);
+    //    ChangeRect(feedbackText.GetComponent<RectTransform>(), 0);
         ShowQuestion();
         continueButton.onClick.RemoveAllListeners();
         continueButton.onClick.AddListener(() =>
@@ -95,11 +95,11 @@ public class QuizManager : MonoBehaviour
             submitButton.gameObject.SetActive(false);
             selectedAnswerIndex = -1; // Reset selected answer
             Question currentQuestion = questions[currentQuestionIndex];
-            ChangeRect(feedbackText.GetComponent<RectTransform>(), 0);
-            ChangeRect(questionText.GetComponent<RectTransform>(), currentQuestion.questionSize);
+           // ChangeRect(feedbackText.GetComponent<RectTransform>(), 0);
+          //  ChangeRect(questionText.GetComponent<RectTransform>(), currentQuestion.questionSize);
             feedbackText.gameObject.SetActive(false);
             feedbackText.text = "";
-            ChangeRect(feedbackText.GetComponent<RectTransform>(), currentQuestion.feedBackSize[0]);
+        //    ChangeRect(feedbackText.GetComponent<RectTransform>(), currentQuestion.feedBackSize[0]);
             foreach (var btn in answerButtons)
             {
                 RectTransform btnRectTransform = btn.GetComponent<RectTransform>();
@@ -113,7 +113,7 @@ public class QuizManager : MonoBehaviour
 
             if (currentQuestionIndex == 2)
             {
-                //ChangeRect(answerButtons[3].GetComponent<RectTransform>().GetComponent<RectTransform>(), 140);
+                ChangeRect(answerButtons[3].GetComponent<RectTransform>().GetComponent<RectTransform>(), 140);
             }
 
             questionText.text = currentQuestion.questionText;
@@ -134,8 +134,8 @@ public class QuizManager : MonoBehaviour
             feedbackText.gameObject.SetActive(false);
             
             feedbackText.text = "";
-            if(currentQuestionIndex == 2)
-                ChangeRect(questionText.GetComponent<RectTransform>(), 115);
+          //  if(currentQuestionIndex == 2)
+              //  ChangeRect(questionText.GetComponent<RectTransform>(), 115);
         }
         else
         {
@@ -194,7 +194,8 @@ public class QuizManager : MonoBehaviour
             feedbackText.text = currentQuestion.feedbacks[selectedAnswerIndex];
             feedbackText.color = feedbackGreenColor;
             correct++;
-            AudioManager.Instance.PlaySound(AudioManager.SoundType.Correct);
+          //  AudioManager.Instance.PlaySound(AudioManager.SoundType.Correct);
+            AudioManager3.instance.Play(5);
             answerButtons[selectedAnswerIndex].GetComponent<Image>().color = labelGreenColor; // Reset color
             answerButtons[selectedAnswerIndex].transform.GetChild(1).gameObject.SetActive(true); // Reset color
             continueButton.gameObject.SetActive(true);
@@ -203,10 +204,11 @@ public class QuizManager : MonoBehaviour
         }
         else
         {
-            feedbackText.text = "Incorrect! "+currentQuestion.feedbacks[currentQuestion.correctAnswerIndex].Replace("Correct!","");
+            feedbackText.text = currentQuestion.feedbacks[selectedAnswerIndex];
             //ChangeRect(feedbackText.GetComponent<RectTransform>(), currentQuestion.feedBackSize[selectedAnswerIndex]);
             feedbackText.color = feedbackRedColor;
-            AudioManager.Instance.PlaySound(AudioManager.SoundType.Incorrect);
+           // AudioManager.Instance.PlaySound(AudioManager.SoundType.Incorrect);
+            AudioManager3.instance.Play(6);
             answerButtons[selectedAnswerIndex].GetComponent<Image>().color = labelRedColor;; // Reset color
             answerButtons[currentQuestion.correctAnswerIndex].GetComponent<Image>().color = labelGreenColor; // Reset color
             answerButtons[currentQuestion.correctAnswerIndex].transform.GetChild(1).gameObject.SetActive(true); // Reset color
@@ -217,8 +219,8 @@ public class QuizManager : MonoBehaviour
             SetButtonsState(false);
         }
 
-        float len = AudioManager.Instance.audioSource.clip.length;
-        StartCoroutine(WaitAndRun(() => AudioManager.Instance.StopCurrentAudio(), len));
+        float length = AudioManager3.instance.sounds[AudioManager3.instance.lastPlayedAudio].clip.length;
+        StartCoroutine(WaitAndRun(() => AudioManager3.instance.StopAudioToBePlayedFromLanguageChange(), length));
 
         submitButton.gameObject.SetActive(false); // Hide submit button after submission
     }

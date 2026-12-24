@@ -9,6 +9,10 @@ TagManager:
   - PeaPlant
   - RhizobiumBacteria
   - RootNodule
+  - Bold_Text
+  - Semi_Bold_Text
+  - MenuButton
+  - Non_LocalisezText
   layers:
   - Default
   - TransparentFX

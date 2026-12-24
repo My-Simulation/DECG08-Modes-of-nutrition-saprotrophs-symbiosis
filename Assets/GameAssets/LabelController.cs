@@ -41,8 +41,8 @@ public class LabelController : MonoBehaviour
         else
         {
 
-            headingText.GetComponent<GetTranslation>().fontStyle = FontStyles.Bold;
-            headingText.GetComponent<TMP_Text>().fontStyle = FontStyles.Bold;
+          //  headingText.GetComponent<GetTranslation>().fontStyle = FontStyles.Bold;
+           // headingText.GetComponent<TMP_Text>().fontStyle = FontStyles.Bold;
             headingText.text = name;
             foreach (PlantData plant in PlantDatas)
             {

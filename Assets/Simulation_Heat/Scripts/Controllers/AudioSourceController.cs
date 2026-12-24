@@ -1,23 +1,23 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class AudioSourceController : MonoBehaviour
 {
     [HideInInspector] public AudioSource audioSource;
     [SerializeField] private TextMeshProUGUI currentTimeText;
-    [SerializeField] private TextMeshProUGUI totalTimeText;
+    [SerializeField] public TextMeshProUGUI totalTimeText;
     [SerializeField] private Slider progressSlider;
 
     private bool isDraggingSlider = false;
-    private bool wasPlayingBeforeDrag = false;
+    private bool wasPlayingBeforeDrag = false; // Track if audio was playing before dragging
 
     private void OnEnable()
     {
-        if (AudioManager.Instance != null)
+        if (AudioManager3.instance != null)
         {
-            audioSource = AudioManager.Instance.audioSource;
-            Debug.Log("OnEnable: AudioSource assigned: " + (audioSource != null ? audioSource.name : "null"));
+            audioSource = AudioManager3.instance.activeAudioSource;
         }
         UpdateTotalTimeText();
     }
@@ -44,7 +44,6 @@ public class AudioSourceController : MonoBehaviour
         progressSlider.onValueChanged.RemoveAllListeners();
         progressSlider.onValueChanged.AddListener(OnSliderValueChanged);
 
-        Debug.Log("Start: Slider listener set. Interactable: " + progressSlider.interactable);
         UpdateTotalTimeText();
     }
 
@@ -52,21 +51,12 @@ public class AudioSourceController : MonoBehaviour
     {
         if (audioSource == null || audioSource.clip == null)
         {
-            if (AudioManager.Instance != null && audioSource == null)
+            if (AudioManager3.instance != null && audioSource == null)
             {
-                audioSource = AudioManager.Instance.audioSource;
+                audioSource = AudioManager3.instance.activeAudioSource;
                 UpdateTotalTimeText();
             }
             return;
-        }
-
-        // Check if audio has naturally ended
-        if (audioSource.isPlaying && audioSource.time >= audioSource.clip.length - 0.1f) // Small buffer
-        {
-            audioSource.Stop();
-            audioSource.time = 0f; // Reset to start
-            UpdateProgressUI();
-            Debug.Log("Audio naturally ended and stopped");
         }
 
         if (!isDraggingSlider)
@@ -87,6 +77,13 @@ public class AudioSourceController : MonoBehaviour
 
     private void UpdateTotalTimeText()
     {
+        if (AudioManager3.instance && AudioManager3.instance.lastPlayedAudio == -99)
+        {
+            totalTimeText.text = "00:00";
+            progressSlider.value = 0f;
+            return;
+        }
+       
         if (audioSource == null || audioSource.clip == null)
         {
             totalTimeText.text = "00:00";
@@ -118,18 +115,22 @@ public class AudioSourceController : MonoBehaviour
         float newTime = Mathf.Clamp((value / 100f) * totalTime, 0f, totalTime);
         newestTime = newTime;
         currentTimeText.text = FormatTime(newTime);
+
     }
 
     public void OnSliderDragStart()
     {
         if (audioSource == null || audioSource.clip == null) return;
-
+        if (AudioManager3.instance && AudioManager3.instance.lastPlayedAudio == -99)
+        {
+            return;
+        }
+       
         isDraggingSlider = true;
-        wasPlayingBeforeDrag = audioSource.isPlaying;
+        wasPlayingBeforeDrag = audioSource.isPlaying; // Store the playing state
         if (wasPlayingBeforeDrag)
         {
-            audioSource.Pause(); // Pause instead of stop to maintain position
-            Debug.Log("Audio paused due to slider drag start");
+            audioSource.Stop(); // Stop the audio immediately
         }
     }
 
@@ -137,17 +138,19 @@ public class AudioSourceController : MonoBehaviour
     {
         if (audioSource == null || audioSource.clip == null) return;
 
+       
+            if (AudioManager3.instance.lastPlayedAudio == -99)
+            {
+                audioSource.time = 0;
+                UpdateProgressUI();
+                return;
+            }
+        
+
         isDraggingSlider = false;
-        audioSource.time = newestTime; // Set the new time
-
-        // Play from the new position if it was playing before or if we want to start playback
-        if (wasPlayingBeforeDrag || !audioSource.isPlaying)
-        {
-            audioSource.Play();
-            Debug.Log("Audio playing from new position: " + FormatTime(newestTime));
-        }
-
-        UpdateProgressUI(); // Sync UI immediately
+        audioSource.Play();
+        audioSource.time = newestTime;
+        UpdateProgressUI();
     }
 
     void OnDestroy()

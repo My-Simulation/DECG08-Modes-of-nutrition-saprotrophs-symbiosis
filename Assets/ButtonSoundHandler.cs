@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 public class ButtonSoundHandler : MonoBehaviour
 {
-    [SerializeField] private AudioManager.SoundType soundType; // Assign SoundType in Inspector
+    [SerializeField] private int soundType; // Assign SoundType in Inspector
     public Button button;
     private bool isSoundPlaying;
     private static ButtonSoundHandler currentPlayingHandler;
@@ -59,7 +59,7 @@ public class ButtonSoundHandler : MonoBehaviour
         if (isSoundPlaying)
         {
             // Stop the sound
-            AudioManager.Instance.StopCurrentAudio();
+            AudioManager3.instance.StopAudioToBePlayedFromLanguageChange();
             Debug.Log($"Stopped sound: {soundType}");
             isSoundPlaying = false;
             currentPlayingHandler = null;
@@ -71,7 +71,8 @@ public class ButtonSoundHandler : MonoBehaviour
                 currentPlayingHandler.isSoundPlaying = false;
             }
             // Play the sound
-            AudioManager.Instance.PlaySound(soundType);
+          //  AudioManager.Instance.PlaySound(soundType);
+            AudioManager3.instance.Play(soundType);
             Debug.Log($"Played sound: {soundType}");
             isSoundPlaying = true;
             currentPlayingHandler = this;
